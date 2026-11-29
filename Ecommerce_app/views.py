@@ -17,6 +17,8 @@ from django.conf import settings
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 from .models import Order, OrderItem, Product
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 
 # Create your views here.
 def home(request):
@@ -334,3 +336,8 @@ def contacts(request):
     return render(request,'Ecommerce_app/contacts.html')
 def wishlist(request):
     return render(request,'Ecommerce_app/wishlist.html')
+
+
+def signup(request):
+    
+    return redirect(request,"Ecommerce_app/register.html",context=contect)
