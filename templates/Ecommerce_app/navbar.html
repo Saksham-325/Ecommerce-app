@@ -16,6 +16,10 @@
     {% else %}
       <a href="{% url 'home' %}">Account</a>
     {% endif %}
+    <li class="nav-item">
+      <a class= "nav-link" href="{% url 'signup' %}"> Signup </a>
+
+    </li>
 
     <a href="{% url 'cart' %}">Cart <span class="cart-count">{{ cart_count }}</span></a>
   </nav>
