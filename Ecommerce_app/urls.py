@@ -16,6 +16,6 @@ urlpatterns = [
     path('contacts/',views.contacts,name='contacts'),
     path('wishlist/',views.wishlist,name='wishlist'),
     path('product/<int:pk>/',views.product_detail,name='product_detail'),
-
+    path('signup/',views.signup,name='signup'),
 ]
 
