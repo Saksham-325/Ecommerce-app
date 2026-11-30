@@ -347,5 +347,5 @@ def signup(request):
     else:
         form = UserCreationForm
 
-    return redirect(request,"Ecommerce_app/register.html",{"form":form})
+    return render(request,"Ecommerce_app/register.html",{"form":form})
 
