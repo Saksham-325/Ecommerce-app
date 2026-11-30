@@ -2,6 +2,9 @@ from django.db import models
 from decimal import Decimal
 import uuid
 # Create your models here.
+class Category(models.Model):
+    cname = models.CharField(max_length=200)
+
 class Product(models.Model):
 
     name = models.CharField(max_length=200)
@@ -26,6 +29,7 @@ class Product(models.Model):
     is_new = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
 
     @property
