@@ -1,3 +1,7 @@
 from django import forms
-class signup(form.forms)
-username:
+
+class Signup(form.forms)
+username = forms.CharField(max_length=150)
+email = form.EmailField()
+password = forms.CharField(widget=forms.Password_Input,validators=[validate_password],)
+
