@@ -4,6 +4,8 @@ import uuid
 # Create your models here.
 class Category(models.Model):
     cname = models.CharField(max_length=200)
+    def __str__(self):
+        return self.cname
 
 class Product(models.Model):
 
