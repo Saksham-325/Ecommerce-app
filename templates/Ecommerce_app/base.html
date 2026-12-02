@@ -18,6 +18,7 @@
     {% include 'Ecommerce_app/sidebar.html' %}
 
     <main class="main-content">
+      {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
       {% block content %}{% endblock %}
 
       {% include 'Ecommerce_app/footer.html' %}

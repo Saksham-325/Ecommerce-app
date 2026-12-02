@@ -1,0 +1,18 @@
+{% extends 'Ecommerce_app/base.html' %}
+{% block title %}Wishlist | ShopEase{% endblock %}
+{% block content %}
+<section class="products-section">
+  <div class="section-heading"><h1>Your Wishlist</h1><p>Products you have saved for later</p></div>
+  <div class="product-container">
+    {% for product in products %}
+      <article class="product-card">
+        <div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}</div>
+        <div class="product-info"><h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+          <p class="final-price">Rs. {{ product.discounted_price|floatformat:2 }}</p>
+          <form method="post">{% csrf_token %}<input type="hidden" name="product_id" value="{{ product.pk }}"><input type="hidden" name="action" value="remove"><button type="submit">Remove</button></form>
+        </div>
+      </article>
+    {% empty %}<p class="empty-message">Your wishlist is empty. Browse products and save your favorites.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

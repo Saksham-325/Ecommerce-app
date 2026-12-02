@@ -1,0 +1,7 @@
+{% extends 'Ecommerce_app/base.html' %}
+{% block title %}Search | ShopEase{% endblock %}
+{% block content %}
+<section class="products-section"><div class="section-heading"><h1>Search results</h1><p>{% if query %}Results for “{{ query }}”{% else %}Enter a product name in the search box.{% endif %}</p></div>
+  <div class="product-container">{% for product in products %}<article class="product-card"><div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}</div><div class="product-info"><h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3><p class="product-description">{{ product.description|truncatewords:14 }}</p><p class="final-price">Rs. {{ product.discounted_price|floatformat:2 }}</p><a class="view-product-btn" href="{% url 'product_detail' product.pk %}">View Details</a></div></article>{% empty %}{% if query %}<p class="empty-message">No products matched your search.</p>{% endif %}{% endfor %}</div>
+</section>
+{% endblock %}

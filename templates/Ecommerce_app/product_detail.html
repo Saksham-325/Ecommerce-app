@@ -55,6 +55,12 @@
                     {% csrf_token %}
                     <button type="submit" class="buy-now-button">Buy Now</button>
                 </form>
+                <form method="post" action="{% url 'wishlist' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.pk }}">
+                    <input type="hidden" name="action" value="add">
+                    <button type="submit">Add to Wishlist</button>
+                </form>
             </div>
         {% else %}
             <p>Out of Stock</p>

@@ -1,21 +1,18 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from django.contrib.auth.password_validation import validate_password
 
-class Signup(form.forms)
-username = forms.CharField(max_length=150)
-email = form.EmailField()
-password = forms.CharField(widget=forms.PasswordInput,validators=[validate_password],)
-confirm_password = forms.CharField(widget=forms.PasswordInput)
 
-def clean_username(self):
-    username = self.cleaned_data['username']
-    if User.objects.filter(username=username).exists():
-        raise forms.ValidationError('That username is already taken ')
-    return username
+class SignupForm(UserCreationForm):
+    email = forms.EmailField(required=True)
 
-def clean (self)
-cleaned_data = super().clean()
-if cleaned_data.get("password") != cleaned_data.get("confirm_password"):
-    raise forms.ValidationError('Password Doesnot match.')
-return cleaned_data
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ('username', 'email')
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+        return user

@@ -3,21 +3,21 @@
     <span>ShopEase</span>
   </a>
 
-  <form class="search-form" action="{% url 'home' %}" method="get">
+  <form class="search-form" action="{% url 'search' %}" method="get">
     <input type="text" name="q" placeholder="Search for products...">
     <button type="submit">Search</button>
   </form>
 
   <nav class="header-links">
-    <a href="{% url 'home' %}">Orders</a>
+    <a href="{% url 'order_history' %}">Orders</a>
 
     {% if user.is_authenticated %}
-      <a href="{% url 'home' %}">{{ user.username }}</a>
+      <a href="{% url 'profile' %}">{{ user.username }}</a>
     {% else %}
-      <a href="{% url 'home' %}">Account</a>
+      <a href="{% url 'login' %}">Account</a>
     {% endif %}
     <li class="nav-item">
-      <a class= "nav-link" href="{% url 'signup' %}"> Signup </a>
+      <a class="nav-link" href="{% url 'signup' %}">Sign up</a>
 
     </li>
 

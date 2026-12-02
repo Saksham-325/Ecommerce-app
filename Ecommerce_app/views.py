@@ -16,17 +16,41 @@ from django.urls import reverse
 from django.conf import settings
 from django.contrib import messages
 from django.views.decorators.http import require_POST
-from .models import Order, OrderItem, Product
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login
+from .models import Category, Order, OrderItem, Product
+from .forms import SignupForm
 
 # Create your views here.
 def home(request):
-    products=Product.objects.all()
+    products = Product.objects.all().order_by('-created_at')
     context = {
         'products':products
     }
     return render(request,'Ecommerce_app/home.html',context=context)
+
+
+def product_list(request):
+    products = Product.objects.all().order_by('name')
+    category_id = request.GET.get('category')
+    if category_id:
+        products = products.filter(category_id=category_id)
+    categories = Category.objects.all().order_by('cname')
+    return render(request, 'Ecommerce_app/product_list.html', {
+        'products': products, 'categories': categories, 'selected_category': category_id,
+    })
+
+
+def categories(request):
+    return render(request, 'Ecommerce_app/categories.html', {
+        'categories': Category.objects.all().order_by('cname'),
+    })
+
+
+def search(request):
+    query = request.GET.get('q', '').strip()
+    products = Product.objects.all()
+    if query:
+        products = products.filter(name__icontains=query) | products.filter(description__icontains=query)
+    return render(request, 'Ecommerce_app/search_results.html', {'products': products.distinct(), 'query': query})
 
 def product_detail(request,pk):
     product = get_object_or_404(Product, id=pk)
@@ -335,17 +359,44 @@ def buy_now(request, pk):
 def contacts(request):
     return render(request,'Ecommerce_app/contacts.html')
 def wishlist(request):
-    return render(request,'Ecommerce_app/wishlist.html')
+    saved = request.session.get('wishlist', [])
+    if not isinstance(saved, list):
+        saved = []
+    if request.method == 'POST':
+        product_id = str(request.POST.get('product_id', ''))
+        action = request.POST.get('action')
+        if action == 'remove':
+            saved = [item for item in saved if item != product_id]
+            messages.info(request, 'Item removed from your wishlist.')
+        elif action == 'add':
+            try:
+                product_exists = Product.objects.filter(pk=int(product_id)).exists()
+            except (TypeError, ValueError):
+                product_exists = False
+            if product_exists and product_id not in saved:
+                saved.append(product_id)
+                messages.success(request, 'Item added to your wishlist.')
+        request.session['wishlist'] = saved
+        return redirect('wishlist')
+    products = Product.objects.filter(pk__in=saved)
+    return render(request, 'Ecommerce_app/wishlist.html', {'products': products})
+
+
+def profile(request):
+    if not request.user.is_authenticated:
+        return redirect('login')
+    orders = Order.objects.filter(order_number__in=request.session.get('order_numbers', [])).order_by('-created_at')
+    return render(request, 'Ecommerce_app/profile.html', {'orders': orders})
 
 
 def signup(request):
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = SignupForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect ('login')
     else:
-        form = UserCreationForm
+        form = SignupForm()
 
     return render(request,"Ecommerce_app/register.html",{"form":form})
 

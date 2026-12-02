@@ -1,0 +1,8 @@
+{% extends 'Ecommerce_app/base.html' %}
+{% block title %}My Account | ShopEase{% endblock %}
+{% block content %}
+<section class="order-page"><div class="section-heading"><h1>My Account</h1><p>Signed in as {{ request.user.username }}</p></div>
+  <div class="order-card"><p><strong>Email:</strong> {{ request.user.email|default:'Not provided' }}</p><a href="{% url 'order_history' %}">View your orders</a><form method="post" action="{% url 'logout' %}" class="account-logout">{% csrf_token %}<button type="submit">Log out</button></form></div>
+  <div class="order-list">{% for order in orders %}<article class="order-card"><h2>Order {{ order.order_number|truncatechars:13 }}</h2><p>{{ order.created_at|date:'M j, Y' }} · {{ order.get_status_display }}</p><a href="{% url 'order_detail' order.order_number %}">View order details</a></article>{% empty %}<p>No orders are linked to this browser session yet.</p>{% endfor %}</div>
+</section>
+{% endblock %}
