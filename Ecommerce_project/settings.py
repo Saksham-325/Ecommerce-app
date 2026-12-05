@@ -28,7 +28,7 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
-    "ecommerce-app-peach-five-82.vercel.app",
+    "ecommerce-ataem8xi1-sakshambhatt10-4915s-projects.vercel.app",
     "localhost",
     "127.0.0.1",
 ]
