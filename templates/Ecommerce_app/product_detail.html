@@ -1,11 +1,12 @@
 {% extends 'Ecommerce_app/base.html' %}
 {% block content %}
+{% load cloudinary %}
 
 <div class="product-detail">
 
     <div class="product-image">
         {% if product.image %}
-            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="350">
+            {% cloudinary product.image width=900 crop="scale" quality="auto" fetch_format="auto" alt=product.name %}
         {% endif %}
     </div>
 

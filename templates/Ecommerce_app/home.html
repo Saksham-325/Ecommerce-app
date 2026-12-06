@@ -1,7 +1,7 @@
 
 {% extends 'Ecommerce_app/base.html' %}
 {% load static %}
-
+{% load cloudinary %}
 {% block title %}
 Home
 {% endblock %}
@@ -24,10 +24,10 @@ Home
             <div class="product-image">
 
                 {% if product.image %}
-                   <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                  {% cloudinary product.image width=600 height=600 crop="fill" quality="auto" fetch_format="auto" loading="lazy" alt=product.name %}
                 {% else %}
-                    <img src="{% static 'images/no-image.png' %}"
-                         alt="No image available">
+                    <img src="{% static 'images/no-image.png' %}" loading="lazy"
+                    alt="No image available">
                 {% endif %}
 
                 {% if product.is_new %}
