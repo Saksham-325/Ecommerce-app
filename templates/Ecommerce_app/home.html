@@ -24,7 +24,7 @@ Home
             <div class="product-image">
 
                 {% if product.image %}
-                    {% cloudinary product.image.name width=600 height=600 crop="pad" background="white" quality="auto" fetch_format="auto" loading="lazy" alt=product.name %}
+                    {% cloudinary product.image.name width=900 height=675 crop="pad" background="white" quality="auto" fetch_format="auto" loading="lazy" alt=product.name %}
                 {% else %}
                     <img src="{% static 'images/no-image.png' %}" loading="lazy" alt="No image available">
                 {% endif %}
