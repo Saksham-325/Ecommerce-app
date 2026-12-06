@@ -6,7 +6,7 @@
 
     <div class="product-image">
         {% if product.image %}
-            {% cloudinary product.image width=900 crop="scale" quality="auto" fetch_format="auto" alt=product.name %}
+            {% cloudinary product.image.name width=900 crop="scale" quality="auto" fetch_format="auto" alt=product.name %}
         {% endif %}
     </div>
 
