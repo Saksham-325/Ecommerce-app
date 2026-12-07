@@ -3,6 +3,7 @@ import base64
 import hashlib
 import hmac
 import json
+from django.contrib.auth.decorators import login_required
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
