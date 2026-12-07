@@ -393,7 +393,7 @@ def profile(request):
     orders = Order.objects.filter(order_number__in=request.session.get('order_numbers', [])).order_by('-created_at')
     return render(request, 'Ecommerce_app/profile.html', {'orders': orders})
 
-@login_required
+
 def signup(request):
     if request.method == "POST":
         form = SignupForm(request.POST)
