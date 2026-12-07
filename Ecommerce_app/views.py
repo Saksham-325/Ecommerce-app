@@ -21,6 +21,7 @@ from .models import Category, Order, OrderItem, Product
 from .forms import SignupForm
 
 # Create your views here.
+@login_required
 def home(request):
     products = Product.objects.all().order_by('-created_at')
     context = {
@@ -28,7 +29,7 @@ def home(request):
     }
     return render(request,'Ecommerce_app/home.html',context=context)
 
-
+@login_required
 def product_list(request):
     products = Product.objects.all().order_by('name')
     category_id = request.GET.get('category')
@@ -39,28 +40,30 @@ def product_list(request):
         'products': products, 'categories': categories, 'selected_category': category_id,
     })
 
-
+@login_required
 def categories(request):
     return render(request, 'Ecommerce_app/categories.html', {
         'categories': Category.objects.all().order_by('cname'),
     })
 
-
+@login_required
 def search(request):
     query = request.GET.get('q', '').strip()
     products = Product.objects.all()
     if query:
         products = products.filter(name__icontains=query) | products.filter(description__icontains=query)
     return render(request, 'Ecommerce_app/search_results.html', {'products': products.distinct(), 'query': query})
-
+@login_required
 def product_detail(request,pk):
     product = get_object_or_404(Product, id=pk)
     context={
         'product':product
     }
     return render(request,'Ecommerce_app/product_detail.html',context=context)
+@login_required
 def about(request):
     return render(request,'Ecommerce_app/about.html')
+@login_required
 def cart(request):
     # Opening the cart leaves a Buy Now checkout and returns to the regular cart.
     request.session.pop('buy_now', None)
@@ -92,7 +95,7 @@ def cart(request):
     items, subtotal = _get_cart_items(request)
     return render(request, 'Ecommerce_app/cart.html', {'items': items, 'subtotal': subtotal})
 
-
+@login_required
 def _get_cart_items(request, cart_items=None):
     if cart_items is None:
         cart_items = request.session.get('cart', {})
@@ -108,7 +111,7 @@ def _get_cart_items(request, cart_items=None):
         items.append({'product': product, 'quantity': quantity, 'line_total': line_total})
     return items, subtotal
 
-
+@login_required
 def checkout(request):
     buy_now_items = request.session.get('buy_now')
     is_buy_now = bool(buy_now_items)
@@ -204,13 +207,13 @@ def checkout(request):
 
     return render(request, 'Ecommerce_app/checkout.html', {'items': items, 'subtotal': subtotal})
 
-
+@login_required
 def _esewa_signature(fields, secret):
     message = ','.join(f'{name}={fields[name]}' for name in fields)
     digest = hmac.new(secret.encode(), message.encode(), hashlib.sha256).digest()
     return base64.b64encode(digest).decode()
 
-
+@login_required
 def esewa_start(request, order_number):
     order = get_object_or_404(Order, order_number=order_number)
     if str(order.order_number) not in request.session.get('order_numbers', []):
@@ -243,7 +246,7 @@ def esewa_start(request, order_number):
         'form_url': settings.ESEWA_FORM_URL, 'fields': form_fields,
     })
 
-
+@login_required
 def esewa_return(request):
     order = get_object_or_404(Order, order_number=request.GET.get('order'))
     if str(order.order_number) not in request.session.get('order_numbers', []):
@@ -311,21 +314,21 @@ def esewa_return(request):
         return render(request, 'Ecommerce_app/payment_result.html', {'order': order, 'result': 'failed'})
     return render(request, 'Ecommerce_app/payment_result.html', {'order': order, 'result': 'pending'})
 
-
+@login_required
 def order_success(request, order_number):
     order = get_object_or_404(Order, order_number=order_number)
     if str(order.order_number) not in request.session.get('order_numbers', []):
         return redirect('home')
     return render(request, 'Ecommerce_app/order_success.html', {'order': order})
 
-
+@login_required
 def order_detail(request, order_number):
     order = get_object_or_404(Order, order_number=order_number)
     if str(order.order_number) not in request.session.get('order_numbers', []):
         return redirect('home')
     return render(request, 'Ecommerce_app/order_detail.html', {'order': order})
 
-
+@login_required
 def order_history(request):
     order_numbers = request.session.get('order_numbers', [])
     orders = Order.objects.filter(order_number__in=order_numbers).order_by('-created_at')
@@ -356,9 +359,10 @@ def buy_now(request, pk):
     request.session['buy_now'] = {str(product.pk): 1}
     return redirect('checkout')
 
-
+@login_required
 def contacts(request):
     return render(request,'Ecommerce_app/contacts.html')
+@login_required
 def wishlist(request):
     saved = request.session.get('wishlist', [])
     if not isinstance(saved, list):
@@ -382,14 +386,14 @@ def wishlist(request):
     products = Product.objects.filter(pk__in=saved)
     return render(request, 'Ecommerce_app/wishlist.html', {'products': products})
 
-
+@login_required
 def profile(request):
     if not request.user.is_authenticated:
         return redirect('login')
     orders = Order.objects.filter(order_number__in=request.session.get('order_numbers', [])).order_by('-created_at')
     return render(request, 'Ecommerce_app/profile.html', {'orders': orders})
 
-
+@login_required
 def signup(request):
     if request.method == "POST":
         form = SignupForm(request.POST)
