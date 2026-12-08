@@ -969,3 +969,55 @@ button { cursor: pointer; }
         font-size: 14px;
     }
 }
+
+
+
+/* =====================================
+   MOBILE FIX PACK (whole site)
+===================================== */
+
+/* Safety: nothing can make the page scroll sideways */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+
+@media (max-width: 768px) {
+    /* Header: smaller and tidy */
+    .site-header { padding: 10px 12px; gap: 10px; }
+    .logo span { font-size: 19px; }
+    .header-links { gap: 14px; font-size: 13px; }
+
+    /* Page body: use the full phone width */
+    .layout { padding: 10px; gap: 10px; }
+    .products-section { padding: 16px 10px; }
+    .section-heading h1 { font-size: 22px; }
+
+    /* Products: 2 per row on tablets/small phones */
+    .product-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .product-image { height: 170px; }
+
+    /* Newsletter box: stack up-down, full-width button */
+    .newsletter { padding: 16px; }
+    .newsletter form { flex-direction: column; max-width: none; width: 100%; }
+    .newsletter button { width: 100%; }
+
+    /* Bigger tap targets = easier to press on mobile */
+    .sidebar nav a { padding: 10px 12px; }
+    button, .view-product-btn { min-height: 44px; }
+
+    /* Form boxes: 16px font stops the phone auto-zooming */
+    input, select, textarea { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+    /* Products: 1 big product per row */
+    .product-container { grid-template-columns: 1fr; gap: 16px; }
+    .product-card { padding: 12px; border-radius: 12px; }
+    .product-image { height: 240px; }
+    .product-info h3 { font-size: 17px; }
+    .product-description { font-size: 13px; }
+    .product-price { font-size: 16px; }
+    .product-badge { top: 10px; right: 10px; padding: 5px 9px; font-size: 10px; }
+    .view-product-btn { padding: 11px; font-size: 14px; }
+
+    .section-heading h1 { font-size: 20px; }
+}
