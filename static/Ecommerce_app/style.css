@@ -930,111 +930,90 @@ button { cursor: pointer; }
 @media (max-width: 900px) { .order-detail-grid, .checkout-grid { grid-template-columns: 1fr; } .checkout-summary { order: -1; } }
 @media (max-width: 620px) { .order-page-heading { align-items: flex-start; flex-direction: column; } .order-banner { align-items: flex-start; flex-direction: column; } .order-progress li strong { max-width: 66px; font-size: 10px; } .order-item { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; } .order-item-image { width: 58px; height: 58px; grid-row: span 2; } .order-item-total { grid-column: 2; } .order-history-top { align-items: flex-start; flex-wrap: wrap; } .order-history-bottom { align-items: flex-start; flex-direction: column; } .checkout-fields { grid-template-columns: 1fr; } .checkout-field-wide { grid-column: auto; } }
 
-@media (max-width: 480px) {
-    .product-container {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
 
-    .product-card {
-        padding: 12px;
-        border-radius: 12px;
-    }
 
-    .product-image {
-        height: 240px;
-    }
+/* ---------- Safety locks (all screens) ---------- */
+.layout > *, .products-section, .product-container,
+.product-card, .product-image { min-width: 0; }
+.product-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.product-info h3, .product-description { overflow-wrap: break-word; }
+img, video { max-width: 100%; }
 
-    .product-info h3 {
-        font-size: 17px;
-    }
-
-    .product-description {
-        font-size: 13px;
-    }
-
-    .product-price {
-        font-size: 16px;
-    }
-
-    .product-badge {
-        top: 10px;
-        right: 10px;
-        padding: 5px 9px;
-        font-size: 10px;
-    }
-
-    .view-product-btn {
-        padding: 11px;
-        font-size: 14px;
-    }
+/* ---------- Small laptop / tablet landscape ---------- */
+@media (max-width: 1100px) {
+    .product-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* ---------- Tablet and below: sidebar becomes top menu ---------- */
+@media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
 
+    /* All 9 menu options visible as buttons, 3 per row - nothing hidden */
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; padding: 8px; }
+    .sidebar nav a {
+        flex: 1 1 30%;
+        text-align: center;
+        white-space: nowrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 11px 6px;
+        font-size: 13.5px;
+    }
+    .sidebar nav a.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .special-offer { display: none; }
+    .header-links a:not(:last-child) { display: none; }
+}
 
-/* =====================================
-   MOBILE FIX PACK (whole site)
-===================================== */
-
-/* Safety: nothing can make the page scroll sideways */
-html, body { overflow-x: hidden; }
-img { max-width: 100%; height: auto; }
-
+/* ---------- Tablet portrait / big phones ---------- */
 @media (max-width: 768px) {
-    /* Header: smaller and tidy */
-    .site-header { padding: 10px 12px; gap: 10px; }
+    /* Header: logo + links on row 1, search full-width on row 2 */
+    .site-header { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
     .logo span { font-size: 19px; }
+    .search-form { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
     .header-links { gap: 14px; font-size: 13px; }
 
-    /* Page body: use the full phone width */
-    .layout { padding: 10px; gap: 10px; }
-    .products-section { padding: 16px 10px; }
-    .section-heading h1 { font-size: 22px; }
+    .products-section { padding: 18px 12px; }
+    .section-heading h1 { font-size: 23px; }
 
-    /* Products: 2 per row on tablets/small phones */
-    .product-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .product-image { height: 170px; }
+    /* Products: 2 per row */
+    .product-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .product-image { height: 175px; }
 
-    /* Newsletter box: stack up-down, full-width button */
+    /* Newsletter: stack up-down, full-width button */
     .newsletter { padding: 16px; }
     .newsletter form { flex-direction: column; max-width: none; width: 100%; }
     .newsletter button { width: 100%; }
 
-    /* Bigger tap targets = easier to press on mobile */
-    .sidebar nav a { padding: 10px 12px; }
-    button, .view-product-btn { min-height: 44px; }
-
-    /* Form boxes: 16px font stops the phone auto-zooming */
+    /* 16px form text stops phone auto-zoom; 44px buttons are easy to tap */
     input, select, textarea { font-size: 16px; }
+    button, .view-product-btn { min-height: 44px; }
 }
 
-@media (max-width: 480px) {
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+    body { font-size: 13.5px; }
+    .layout { padding: 10px; }
+    .products-section { padding: 14px 10px; }
+    .section-heading h1 { font-size: 21px; }
+
     /* Products: 1 big product per row */
     .product-container { grid-template-columns: 1fr; gap: 16px; }
     .product-card { padding: 12px; border-radius: 12px; }
     .product-image { height: 240px; }
-    .product-info h3 { font-size: 17px; }
-    .product-description { font-size: 13px; }
+    .product-info h3 { font-size: 16.5px; }
+    .product-description { font-size: 12.5px; min-height: 0; }
     .product-price { font-size: 16px; }
     .product-badge { top: 10px; right: 10px; padding: 5px 9px; font-size: 10px; }
-    .view-product-btn { padding: 11px; font-size: 14px; }
+    .view-product-btn { padding: 12px; font-size: 14px; }
 
-    .section-heading h1 { font-size: 20px; }
+    /* Product detail page: tighter box, buttons full width */
+    .product-detail { width: 94%; margin: 18px auto; padding: 16px; }
+    .product-actions { grid-template-columns: 1fr; }
 }
 
-
-.product-container,
-.product-card,
-.product-image { min-width: 0; }
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.product-info h3,
-.product-description {
-    overflow-wrap: break-word;
+/* ---------- Very small phones ---------- */
+@media (max-width: 380px) {
+    .sidebar nav a { flex-basis: 45%; }
+    .product-image { height: 210px; }
 }
