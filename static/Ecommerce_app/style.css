@@ -1020,64 +1020,70 @@ img, video { max-width: 100%; }
 
 
 
-/* =====================================
-   PROFESSIONAL FOOTER
-===================================== */
-.site-footer {
-    margin-top: auto;
-    background: var(--navy);
-    color: #dbe4f5;
-    border-radius: 12px;
-    padding: 34px 28px 0;
-}
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-    gap: 28px;
-    padding-bottom: 26px;
-}
-.footer-logo { color: #fff; font-size: 22px; font-weight: 800; margin-bottom: 10px; }
-.footer-col h4 { color: #fff; font-size: 15px; margin-bottom: 14px; }
-.footer-col p { font-size: 13px; line-height: 1.7; color: #aab8d6; margin-bottom: 10px; }
-.footer-col p i { color: #8fbcff; margin-right: 8px; width: 14px; }
-.footer-col a {
-    display: block;
-    font-size: 13.5px;
-    color: #aab8d6;
-    padding: 4px 0;
-}
-.footer-col a:hover { color: #fff; }
-.footer-col .social-links { margin-top: 14px; }
-.footer-col .social-links a {
-    display: grid;
-    padding: 0;
-}
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.14);
-    padding: 16px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 13px;
-    color: #aab8d6;
-}
-.pay-note span {
-    background: #2a3d6a;
-    color: #fff;
-    border-radius: 6px;
-    padding: 3px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-left: 6px;
-}
 
-@media (max-width: 860px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 520px) {
-    .site-footer { padding: 26px 18px 0; }
-    .footer-grid { grid-template-columns: 1fr; gap: 20px; }
-    .footer-bottom { flex-direction: column; text-align: center; justify-content: center; }
+
+
+/* ============================================================
+   MOBILE HAMBURGER MENU
+   Desktop/laptop: nothing changes (button stays hidden).
+   Mobile: Home, Categories, Products, Profile stay visible;
+   About, Cart, Orders, Wishlist, Contact go inside the
+   three-line menu.
+============================================================ */
+.menu-toggle { display: none; }
+
+@media (max-width: 980px) {
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; padding: 8px; }
+
+    /* The 4 always-visible quick links */
+    .sidebar nav a.m-quick {
+        flex: 1 1 0;
+        text-align: center;
+        white-space: nowrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 11px 4px;
+        font-size: 13.5px;
+    }
+
+    /* Row order on mobile: Home, Categories, Products, Profile, button */
+    .sidebar nav a:nth-of-type(1) { order: 1; }  /* Home */
+    .sidebar nav a:nth-of-type(3) { order: 2; }  /* Categories */
+    .sidebar nav a:nth-of-type(4) { order: 3; }  /* Products */
+    .sidebar nav a:nth-of-type(8) { order: 4; }  /* Profile */
+    .menu-toggle { order: 5; }
+    .sidebar nav a:nth-of-type(2) { order: 6; }  /* About */
+    .sidebar nav a:nth-of-type(5) { order: 7; }  /* Cart */
+    .sidebar nav a:nth-of-type(6) { order: 8; }  /* Orders */
+    .sidebar nav a:nth-of-type(7) { order: 9; }  /* Wishlist */
+    .sidebar nav a:nth-of-type(9) { order: 10; } /* Contact */
+
+    /* The three-line button */
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 48px;
+        background: var(--navy);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    /* Extra links: hidden until the menu is opened */
+    .sidebar nav a.m-extra { display: none; }
+    .sidebar nav.open a.m-extra {
+        display: block;
+        flex: 1 1 100%;
+        text-align: left;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    .sidebar nav a.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 }
