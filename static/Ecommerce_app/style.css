@@ -1021,3 +1021,20 @@ img { max-width: 100%; height: auto; }
 
     .section-heading h1 { font-size: 20px; }
 }
+
+
+.product-container,
+.product-card,
+.product-image { min-width: 0; }
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.product-info h3,
+.product-description {
+    overflow-wrap: break-word;
+}
