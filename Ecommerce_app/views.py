@@ -21,7 +21,7 @@ from .models import Category, Order, OrderItem, Product
 from .forms import SignupForm
 
 # Create your views here.
-@login_required
+
 def home(request):
     products = Product.objects.all().order_by('-created_at')
     context = {
@@ -29,7 +29,6 @@ def home(request):
     }
     return render(request,'Ecommerce_app/home.html',context=context)
 
-@login_required
 def product_list(request):
     products = Product.objects.all().order_by('name')
     category_id = request.GET.get('category')
@@ -40,13 +39,13 @@ def product_list(request):
         'products': products, 'categories': categories, 'selected_category': category_id,
     })
 
-@login_required
+
 def categories(request):
     return render(request, 'Ecommerce_app/categories.html', {
         'categories': Category.objects.all().order_by('cname'),
     })
 
-@login_required
+
 def search(request):
     query = request.GET.get('q', '').strip()
     products = Product.objects.all()
@@ -60,7 +59,7 @@ def product_detail(request,pk):
         'product':product
     }
     return render(request,'Ecommerce_app/product_detail.html',context=context)
-@login_required
+
 def about(request):
     return render(request,'Ecommerce_app/about.html')
 @login_required
@@ -359,7 +358,6 @@ def buy_now(request, pk):
     request.session['buy_now'] = {str(product.pk): 1}
     return redirect('checkout')
 
-@login_required
 def contacts(request):
     return render(request,'Ecommerce_app/contacts.html')
 @login_required
