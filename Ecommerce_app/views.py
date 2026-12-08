@@ -206,7 +206,7 @@ def checkout(request):
 
     return render(request, 'Ecommerce_app/checkout.html', {'items': items, 'subtotal': subtotal})
 
-@login_required
+
 def _esewa_signature(fields, secret):
     message = ','.join(f'{name}={fields[name]}' for name in fields)
     digest = hmac.new(secret.encode(), message.encode(), hashlib.sha256).digest()
