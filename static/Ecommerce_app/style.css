@@ -929,3 +929,43 @@ button { cursor: pointer; }
 .order-form-messages p { padding: 11px 14px; border-radius: 7px; color: #8a5b07; background: #fff1cf; }
 @media (max-width: 900px) { .order-detail-grid, .checkout-grid { grid-template-columns: 1fr; } .checkout-summary { order: -1; } }
 @media (max-width: 620px) { .order-page-heading { align-items: flex-start; flex-direction: column; } .order-banner { align-items: flex-start; flex-direction: column; } .order-progress li strong { max-width: 66px; font-size: 10px; } .order-item { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; } .order-item-image { width: 58px; height: 58px; grid-row: span 2; } .order-item-total { grid-column: 2; } .order-history-top { align-items: flex-start; flex-wrap: wrap; } .order-history-bottom { align-items: flex-start; flex-direction: column; } .checkout-fields { grid-template-columns: 1fr; } .checkout-field-wide { grid-column: auto; } }
+
+@media (max-width: 480px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .product-card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .product-info h3 {
+        font-size: 17px;
+    }
+
+    .product-description {
+        font-size: 13px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .product-badge {
+        top: 10px;
+        right: 10px;
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+
+    .view-product-btn {
+        padding: 11px;
+        font-size: 14px;
+    }
+}
