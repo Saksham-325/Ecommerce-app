@@ -52,7 +52,7 @@ def search(request):
     if query:
         products = products.filter(name__icontains=query) | products.filter(description__icontains=query)
     return render(request, 'Ecommerce_app/search_results.html', {'products': products.distinct(), 'query': query})
-@login_required
+
 def product_detail(request,pk):
     product = get_object_or_404(Product, id=pk)
     context={
