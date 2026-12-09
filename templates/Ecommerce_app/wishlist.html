@@ -7,9 +7,16 @@
     {% for product in products %}
       <article class="product-card">
         <div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}</div>
-        <div class="product-info"><h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+        <div class="product-info">
+          <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
           <p class="final-price">Rs. {{ product.discounted_price|floatformat:2 }}</p>
-          <form method="post">{% csrf_token %}<input type="hidden" name="product_id" value="{{ product.pk }}"><input type="hidden" name="action" value="remove"><button type="submit">Remove</button></form>
+          {% if product.stock > 0 %}
+          <form method="post" action="{% url 'buy_now' product.pk %}">{% csrf_token %}<button type="submit" class="wishlist-buy-btn">Buy Now</button></form>
+          <form method="post" action="{% url 'add_to_cart' product.pk %}">{% csrf_token %}<button type="submit" class="wishlist-cart-btn">Add to Cart</button></form>
+          {% else %}
+          <p class="wishlist-out">Out of Stock</p>
+          {% endif %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="product_id" value="{{ product.pk }}"><input type="hidden" name="action" value="remove"><button type="submit" class="wishlist-remove-btn">✕ Remove from Wishlist</button></form>
         </div>
       </article>
     {% empty %}<p class="empty-message">Your wishlist is empty. Browse products and save your favorites.</p>{% endfor %}
