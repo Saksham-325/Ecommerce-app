@@ -1317,3 +1317,23 @@ img, video { max-width: 100%; }
   .filter-bar label { text-align: left; }
   .filter-bar select { width: 100%; min-width: 0; }
 }
+
+
+
+/* ============ WISHLIST BUTTONS ============ */
+.wishlist-buy-btn, .wishlist-cart-btn {
+  width: 100%; border: none; padding: 10px; border-radius: 8px;
+  font-size: 14.5px; font-weight: 700; cursor: pointer;
+  margin-top: 8px; transition: background .25s ease;
+}
+.wishlist-buy-btn { background: #0f9d58; color: #fff; }
+.wishlist-buy-btn:hover { background: #0b7a44; }
+.wishlist-cart-btn { background: #1769f5; color: #fff; }
+.wishlist-cart-btn:hover { background: #0f55cc; }
+.wishlist-remove-btn {
+  width: 100%; background: none; border: none; color: #98a5bb;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  margin-top: 8px; padding: 4px;
+}
+.wishlist-remove-btn:hover { color: #d32f2f; }
+.wishlist-out { text-align: center; color: #d32f2f; font-weight: 700; margin-top: 10px; }
