@@ -1,7 +1,28 @@
 {% extends 'Ecommerce_app/base.html' %}
+{% load cloudinary %}
 {% block title %}Categories | ShopEase{% endblock %}
 {% block content %}
-<section class="products-section"><div class="section-heading"><h1>Shop by Category</h1><p>Choose a category to explore its products</p></div><div class="product-container">
-{% for category in categories %}<article class="product-card"><div class="product-info"><h2>{{ category.cname }}</h2><a class="view-product-btn" href="{% url 'products' %}?category={{ category.pk }}">Browse products</a></div></article>{% empty %}<p class="empty-message">No categories are available yet.</p>{% endfor %}
-</div></section>
+<section class="products-section">
+  <div class="section-heading">
+    <h1>Shop by Category</h1>
+    <p>Choose a category to explore its products</p>
+  </div>
+  <div class="product-container">
+    {% for category in categories %}
+    <article class="product-card category-card">
+      {% if category.image %}
+        {% cloudinary category.image.name width=600 height=450 crop="pad" background="white" quality="auto" fetch_format="auto" loading="lazy" alt=category.cname %}
+      {% else %}
+        <div class="category-noimg">🛍️</div>
+      {% endif %}
+      <div class="product-info">
+        <h2>{{ category.cname }}</h2>
+        <a class="view-product-btn" href="{% url 'products' %}?category={{ category.pk }}">Browse products</a>
+      </div>
+    </article>
+    {% empty %}
+    <p class="empty-message">No categories are available yet.</p>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}
