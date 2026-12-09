@@ -1306,3 +1306,14 @@ img, video { max-width: 100%; }
   .filter-bar select { flex: 1; min-width: 0; }
   .filter-count { margin-left: 0; }
 }
+/* ============ FILTER BAR — MOBILE FIX ============ */
+@media (max-width: 560px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px;
+  }
+  .filter-bar label { text-align: left; }
+  .filter-bar select { width: 100%; min-width: 0; }
+}
