@@ -1337,3 +1337,28 @@ img, video { max-width: 100%; }
 }
 .wishlist-remove-btn:hover { color: #d32f2f; }
 .wishlist-out { text-align: center; color: #d32f2f; font-weight: 700; margin-top: 10px; }
+
+
+
+/* ============ PRODUCT DETAIL — PROFESSIONAL PRICE ============ */
+.price-box {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 8px 14px; margin: 18px 0 8px;
+}
+.price-box .price-final {
+  font-size: 34px; font-weight: 800; color: #1769f5;
+  background: none; padding: 0; margin: 0;
+}
+.price-box .price-old {
+  font-size: 17px; color: #98a5bb; text-decoration: line-through;
+  background: none; padding: 0; margin: 0;
+}
+.price-box .price-off {
+  background: #0f9d58; color: #fff; font-size: 13px;
+  font-weight: 700; padding: 4px 12px; border-radius: 20px;
+}
+.trend-badge {
+  display: inline-block; background: #fff3e0; color: #e65100;
+  font-weight: 700; font-size: 13px; padding: 5px 13px;
+  border-radius: 20px; margin-top: 8px;
+}
