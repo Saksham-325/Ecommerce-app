@@ -8,7 +8,6 @@
     <option value="">All categories</option>
     {% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.cname }}</option>{% endfor %}
   </select>
-  <span class="filter-count">{{ products|length }} product{{ products|length|pluralize }} found</span>
 </form>
   <div class="product-container">{% for product in products %}<article class="product-card"><div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}</div><div class="product-info"><h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3><p class="product-description">{{ product.description|truncatewords:12 }}</p><p class="final-price">Rs. {{ product.discounted_price|floatformat:2 }}</p><a class="view-product-btn" href="{% url 'product_detail' product.pk %}">View Details</a></div></article>{% empty %}<p class="empty-message">No products found in this category.</p>{% endfor %}</div>
 </section>
