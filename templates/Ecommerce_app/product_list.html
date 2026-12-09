@@ -2,7 +2,14 @@
 {% block title %}Products | ShopEase{% endblock %}
 {% block content %}
 <section class="products-section"><div class="section-heading"><h1>Products</h1><p>Browse the ShopEase collection</p></div>
-  <form method="get" class="search-form"><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.cname }}</option>{% endfor %}</select><button type="submit">Filter</button></form>
+ <form method="get" class="filter-bar">
+  <label for="category"><i class="fa-solid fa-filter"></i> Filter by Category</label>
+  <select id="category" name="category" onchange="this.form.submit()">
+    <option value="">All categories</option>
+    {% for category in categories %}<option value="{{ category.pk }}" {% if selected_category == category.pk|stringformat:'s' %}selected{% endif %}>{{ category.cname }}</option>{% endfor %}
+  </select>
+  <span class="filter-count">{{ products|length }} product{{ products|length|pluralize }} found</span>
+</form>
   <div class="product-container">{% for product in products %}<article class="product-card"><div class="product-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}</div><div class="product-info"><h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3><p class="product-description">{{ product.description|truncatewords:12 }}</p><p class="final-price">Rs. {{ product.discounted_price|floatformat:2 }}</p><a class="view-product-btn" href="{% url 'product_detail' product.pk %}">View Details</a></div></article>{% empty %}<p class="empty-message">No products found in this category.</p>{% endfor %}</div>
 </section>
 {% endblock %}
