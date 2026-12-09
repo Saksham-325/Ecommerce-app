@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
-from django.db.models import F
+from django.db.models import F, Q
 from django.http import HttpResponseBadRequest
 from django.shortcuts import render,get_object_or_404,redirect
 from django.urls import reverse
@@ -50,9 +50,9 @@ def search(request):
     query = request.GET.get('q', '').strip()
     products = Product.objects.all()
     if query:
-        products = products.filter(name__icontains=query) | products.filter(description__icontains=query)
+        products = products.filter(Q(name__icontains=query) | Q(category__cname__icontains=query))
     return render(request, 'Ecommerce_app/search_results.html', {'products': products.distinct(), 'query': query})
-
+    
 def product_detail(request,pk):
     product = get_object_or_404(Product, id=pk)
     context={
