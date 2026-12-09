@@ -1283,3 +1283,26 @@ img, video { max-width: 100%; }
   .profile-head-info { flex-basis: 100%; }
   .profile-order { flex-wrap: wrap; }
 }
+
+
+
+/* ============ PROFESSIONAL CATEGORY FILTER BAR ============ */
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: #fff; border: 1px solid #e3e9f4; border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 22px;
+  box-shadow: 0 2px 8px #dde4f0;
+}
+.filter-bar label { font-weight: 700; color: #0f1e3d; font-size: 15px; }
+.filter-bar label i { color: #1769f5; margin-right: 5px; }
+.filter-bar select {
+  padding: 10px 14px; font-size: 14.5px; min-width: 210px;
+  border: 1.5px solid #c7d2e4; border-radius: 8px;
+  background: #fff; color: #14213d; cursor: pointer;
+}
+.filter-bar select:focus { border-color: #1769f5; outline: none; }
+.filter-count { margin-left: auto; color: #7b879d; font-size: 13.5px; font-weight: 600; }
+@media (max-width: 560px) {
+  .filter-bar select { flex: 1; min-width: 0; }
+  .filter-count { margin-left: 0; }
+}
