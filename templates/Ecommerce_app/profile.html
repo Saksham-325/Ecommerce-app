@@ -1,8 +1,63 @@
 {% extends 'Ecommerce_app/base.html' %}
 {% block title %}My Account | ShopEase{% endblock %}
 {% block content %}
-<section class="order-page"><div class="section-heading"><h1>My Account</h1><p>Signed in as {{ request.user.username }}</p></div>
-  <div class="order-card"><p><strong>Email:</strong> {{ request.user.email|default:'Not provided' }}</p><a href="{% url 'order_history' %}">View your orders</a><form method="post" action="{% url 'logout' %}" class="account-logout">{% csrf_token %}<button type="submit">Log out</button></form></div>
-  <div class="order-list">{% for order in orders %}<article class="order-card"><h2>Order {{ order.order_number|truncatechars:13 }}</h2><p>{{ order.created_at|date:'M j, Y' }} · {{ order.get_status_display }}</p><a href="{% url 'order_detail' order.order_number %}">View order details</a></article>{% empty %}<p>No orders are linked to this browser session yet.</p>{% endfor %}</div>
+<section class="profile-wrap">
+
+  <div class="profile-head">
+    <div class="profile-avatar">{{ request.user.username|first|upper }}</div>
+    <div class="profile-head-info">
+      <h1>{{ request.user.username }}</h1>
+      <p>{{ request.user.email|default:'Email not provided' }}</p>
+      <span class="profile-member">Member since {{ request.user.date_joined|date:'M Y' }}</span>
+    </div>
+    <form method="post" action="{% url 'logout' %}" class="profile-logout">
+      {% csrf_token %}
+      <button type="submit"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+    </form>
+  </div>
+
+  <div class="profile-tiles">
+    <a href="{% url 'order_history' %}" class="profile-tile">
+      <i class="fa-solid fa-box"></i><span>My Orders</span>
+    </a>
+    <a href="{% url 'wishlist' %}" class="profile-tile">
+      <i class="fa-solid fa-heart"></i><span>My Wishlist</span>
+    </a>
+    <a href="{% url 'cart' %}" class="profile-tile">
+      <i class="fa-solid fa-cart-shopping"></i><span>My Cart</span>
+    </a>
+    <a href="{% url 'products' %}" class="profile-tile">
+      <i class="fa-solid fa-bag-shopping"></i><span>Continue Shopping</span>
+    </a>
+  </div>
+
+  <div class="profile-card">
+    <h2><i class="fa-solid fa-user"></i> Account Details</h2>
+    <div class="profile-row"><span>Username</span><strong>{{ request.user.username }}</strong></div>
+    <div class="profile-row"><span>Email</span><strong>{{ request.user.email|default:'Not provided' }}</strong></div>
+    <div class="profile-row"><span>Date joined</span><strong>{{ request.user.date_joined|date:'M j, Y' }}</strong></div>
+    <div class="profile-row"><span>Last login</span><strong>{{ request.user.last_login|date:'M j, Y, g:i A'|default:'—' }}</strong></div>
+  </div>
+
+  <div class="profile-card">
+    <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Orders</h2>
+    {% for order in orders %}
+    <div class="profile-order">
+      <div>
+        <strong>Order #{{ order.order_number|truncatechars:13 }}</strong>
+        <p>{{ order.created_at|date:'M j, Y' }} · Rs. {{ order.subtotal }}</p>
+      </div>
+      <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+      <a class="profile-view-btn" href="{% url 'order_detail' order.order_number %}">View</a>
+    </div>
+    {% empty %}
+    <div class="profile-empty">
+      <i class="fa-solid fa-box-open"></i>
+      <p>No orders yet. Your orders will appear here after your first purchase.</p>
+      <a href="{% url 'products' %}">Start shopping</a>
+    </div>
+    {% endfor %}
+  </div>
+
 </section>
 {% endblock %}
